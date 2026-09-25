@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My Love Ammu ❤️ — The Birthday Storybook</title>
+  <meta name="description" content="A romantic multi-page birthday storybook and quiz experience crafted with infinite love for my beloved wife, Ammu. Every page reveals a special memory, wish, and surprise!">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body>
+
+  <!-- Floating Ambient Particles Canvas (Rose petals, bokeh, fireworks, confetti) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Floating Live Love Score Badge -->
+  <div class="floating-love-score" id="floating-love-badge" title="Live Love Compatibility">
+    <span class="love-score-icon">💖</span>
+    <span class="love-score-text">Love Meter:</span>
+    <span class="love-score-val" id="live-love-score-num">0%</span>
+  </div>
+
+  <!-- Floating Music Player Bar -->
+  <div class="floating-music-bar" id="music-player-widget">
+    <div class="vinyl-disc" id="music-vinyl-disc" title="Play Thaarame Thaarame (Ammu's Song)"></div>
+    <div class="music-info">
+      <div class="music-title" id="music-track-title">Thaarame Thaarame ❤️</div>
+      <div class="music-status">
+        <div class="equalizer" id="music-equalizer">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="music-controls">
+      <button class="icon-btn" id="music-play-btn" title="Play Music">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="icon-btn" id="audio-upload-trigger" title="Upload Our Favorite Song (MP3)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dedicated Romantic Background Soundtrack (Thaarame Thaarame) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="Thaarame-Thaarame-MassTamilan.io.mp3" type="audio/mpeg">
+    <source src="assets/audio/Thaarame-Thaarame.mp3" type="audio/mpeg">
+  </audio>
+  <input type="file" id="custom-audio-upload" accept="audio/*" style="display: none;" />
+  <input type="file" id="polaroid-file-input" accept="image/*" style="display: none;" />
+
+  <!-- Main Multi-Page Book Wrapper -->
+  <main class="book-app-wrapper">
+
+    <!-- ==================== PAGE 1: COVER & WELCOME ==================== -->
+    <div class="book-page active" id="page-0" data-title="Cover & Welcome">
+      <div class="page-sheet">
+        <div class="page-header-badge">
+          <span>✨</span> Today We Celebrate My Whole World <span>✨</span>
+        </div>
+        
+        <div class="hero-portrait-frame">
+          <div class="portrait-halo"></div>
+          <div class="portrait-ring">
+            <img src="assets/images/4.jpeg" alt="Queen Ammu" class="hero-portrait-img" />
+          </div>
+          <div class="portrait-crown-badge">👑 Birthday Queen Ammu 👑</div>
+        </div>
+
+        <p class="hero-subtitle-top">To My Beloved Wife,</p>
+        <h1 class="hero-title">
+          Happy Birthday, <span class="wife-name-slot">Ammu</span> ❤️
+          <button class="icon-btn" id="edit-name-btn" title="Customize Name" style="display: inline-flex; vertical-align: middle; font-size: 1.1rem; opacity: 0.7;">✏️</button>
+        </h1>
+        <p class="hero-quote">
+          "In a world of billions of people, my soul found its peaceful home in your eyes. Turn through each page of this birthday storybook to unlock questions, wishes, memories, and your grand birthday celebration!"
+        </p>
+
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <button class="primary-btn page-direct-btn" data-page="1">
+            <span>Open First Page</span>
+            <span>📖 ➡️</span>
+          </button>
+          <button class="secondary-btn" id="open-chapters-btn-hero">
+            <span>View All Chapters</span>
+            <span>📑</span>
+          </button>
+        </div>
+
+        <div class="love-milestones">
+          <div class="milestone-badge">
+            <span class="milestone-num">23</span>
+            <span class="milestone-label">Storybook Pages</span>
+          </div>
+          <div class="milestone-badge">
+            <span class="milestone-num">6+</span>
+            <span class="milestone-label">Heartfelt Wishes</span>
+          </div>
+          <div class="milestone-badge">
+            <span class="milestone-num">12</span>
+            <span class="milestone-label">Reasons I Adore You</span>
+          </div>
+          <div class="milestone-badge">
+            <span class="milestone-num">♾️%</span>
+            <span class="milestone-label">Unconditional Love</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 2: QUESTION 1 ==================== -->
+    <div class="book-page" id="page-1" data-title="Chapter 1: Our First Close Meet">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 1 • Our Memories Quiz</span>
+        <h2 class="question-title">
+          When was our first close meet? 💑
+        </h2>
+        <p class="section-desc" style="max-width: 580px; margin: 0.25rem auto 1.5rem; font-size: 1.15rem; color: rgba(255, 240, 243, 0.88); font-style: italic;">
+          "Think back to that magical day when our eyes met and my heart found its peaceful home..."
+        </p>
+
+        <div class="options-grid" data-question="1" data-correct="B">
+          <button class="option-btn" data-opt="A">
+            <span class="option-letter">A</span>
+            <span>🗓️ January 5th</span>
+          </button>
+          <button class="option-btn" data-opt="B" data-correct="true">
+            <span class="option-letter">B</span>
+            <span>🗓️ January 7th</span>
+          </button>
+          <button class="option-btn" data-opt="C">
+            <span class="option-letter">C</span>
+            <span>🗓️ January 9th</span>
+          </button>
+          <button class="option-btn" data-opt="D">
+            <span class="option-letter">D</span>
+            <span>🗓️ January 11th</span>
+          </button>
+        </div>
+
+        <div class="quiz-feedback-box" id="feedback-1">
+          <span class="unlocked-tag" id="feedback-tag-1">✨ Correct! January 7th ❤️ ✨</span>
+          <h3 class="unlocked-wish-title" id="feedback-title-1">An Unforgettable Day In My Life 🌹</h3>
+          <div class="feedback-memory-photo-wrap">
+            <img src="assets/images/2.jpeg" alt="Jan 7 First Close Meet" class="feedback-memory-img" />
+            <span class="feedback-photo-caption">Jan 7 • When Our Hearts Found Their Peaceful Home 💑</span>
+          </div>
+          <p class="unlocked-wish-body" id="feedback-body-1">
+            "January 7 was the day that changed everything for me. Being close to you, seeing your beautiful eyes, and feeling your presence made my heart realize that you are the one I want to spend forever with.<br><br>
+            Happy Birthday to the woman who made January 7th the start of our greatest love story!"
+          </p>
+          <button class="primary-btn page-direct-btn" data-page="2">
+            <span>Turn to Next Page</span>
+            <span>📖 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 3: QUESTION 2 ==================== -->
+    <div class="book-page" id="page-2" data-title="Chapter 2: Our First Outing Date">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 2 • Our Memories Quiz</span>
+        <h2 class="question-title">
+          When was our first outing date? 🌸
+        </h2>
+        <p class="section-desc" style="max-width: 580px; margin: 0.25rem auto 1.5rem; font-size: 1.15rem; color: rgba(255, 240, 243, 0.88); font-style: italic;">
+          "That unforgettable, sunny day when we took our very first bus ride together..."
+        </p>
+
+        <div class="options-grid" data-question="2" data-correct="C">
+          <button class="option-btn" data-opt="A">
+            <span class="option-letter">A</span>
+            <span>🌸 May 19th</span>
+          </button>
+          <button class="option-btn" data-opt="B">
+            <span class="option-letter">B</span>
+            <span>🌸 May 20th</span>
+          </button>
+          <button class="option-btn" data-opt="C" data-correct="true">
+            <span class="option-letter">C</span>
+            <span>🌸 May 21st</span>
+          </button>
+          <button class="option-btn" data-opt="D">
+            <span class="option-letter">D</span>
+            <span>🌸 May 22nd</span>
+          </button>
+        </div>
+
+        <div class="quiz-feedback-box" id="feedback-2">
+          <span class="unlocked-tag" id="feedback-tag-2">✨ Correct! May 21st ❤️ ✨</span>
+          <h3 class="unlocked-wish-title" id="feedback-title-2">Our Very First Outing Date! 💫</h3>
+          <div class="feedback-memory-photo-wrap">
+            <img src="assets/images/3.jpeg" alt="May 21 First Outing" class="feedback-memory-img" />
+            <span class="feedback-photo-caption">May 21st • Our Unforgettable First Outing 🌸</span>
+          </div>
+          <p class="unlocked-wish-body" id="feedback-body-2">
+            "May 21st is a date etched into my heart forever. Going on that first outing with you, seeing your sweet smile, hearing your laughter, and feeling that magical spark made me realize I want to explore the whole world with you.<br><br>
+            Happy Birthday to my soulmate, best friend, and eternal date partner! Here's to a lifetime of adventures together!"
+          </p>
+          <button class="primary-btn page-direct-btn" data-page="3">
+            <span>Turn to Next Page</span>
+            <span>📖 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 4: QUESTION 3 ==================== -->
+    <div class="book-page" id="page-3" data-title="Chapter 3: Our Second Movie Date">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 3 • Movie Memories Quiz</span>
+        <h2 class="question-title">
+          What was our second movie date? 🎬🍿
+        </h2>
+        <p class="section-desc" style="max-width: 580px; margin: 0.25rem auto 1.5rem; font-size: 1.15rem; color: rgba(255, 240, 243, 0.88); font-style: italic;">
+          "Sitting beside you in the dark theatre, sharing popcorn and smiles..."
+        </p>
+
+        <div class="options-grid" data-question="3" data-correct="C">
+          <button class="option-btn" data-opt="A">
+            <span class="option-letter">A</span>
+            <span>🎬 Karuppu</span>
+          </button>
+          <button class="option-btn" data-opt="B">
+            <span class="option-letter">B</span>
+            <span>🎬 Kaththi</span>
+          </button>
+          <button class="option-btn" data-opt="C" data-correct="true">
+            <span class="option-letter">C</span>
+            <span>🎬 Jilla</span>
+          </button>
+          <button class="option-btn" data-opt="D">
+            <span class="option-letter">D</span>
+            <span>🎬 Leo</span>
+          </button>
+        </div>
+
+        <div class="quiz-feedback-box" id="feedback-3">
+          <span class="unlocked-tag" id="feedback-tag-3">✨ Correct! Jilla 🎬❤️ ✨</span>
+          <h3 class="unlocked-wish-title" id="feedback-title-3">Our Second Movie Date — Jilla! 🍿</h3>
+          <div class="feedback-memory-photo-wrap">
+            <img src="assets/images/1.jpeg" alt="Cinema Date Movie Memories" class="feedback-memory-img" />
+            <span class="feedback-photo-caption">Movie Date • Popcorn, Laughs & Movie Magic 🎬</span>
+          </div>
+          <p class="unlocked-wish-body" id="feedback-body-3">
+            "Yes, it was Jilla! Sitting close beside you in the theatre, sharing popcorn, and stealing glances at your beautiful smile throughout the whole show... I was looking at you far more than the screen!<br><br>
+            Happy Birthday to the star of my life! Every moment with you is my favorite scene."
+          </p>
+          <button class="primary-btn page-direct-btn" data-page="4">
+            <span>Turn to Next Page</span>
+            <span>📖 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 5: QUESTION 4 ==================== -->
+    <div class="book-page" id="page-4" data-title="Chapter 4: The Big Question">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 4 • The Most Important Question</span>
+        <h2 class="question-title">
+          Do you love me, <span class="wife-name-slot">Ammu</span>? 🥺❤️
+        </h2>
+        <p class="section-desc" style="margin-bottom: 2rem;">
+          Be completely honest with your heart... but remember, there's only one right answer in our universe! 😉
+        </p>
+
+        <div class="love-arena-container" id="love-arena">
+          <div class="love-buttons-row">
+            <button class="yes-love-btn" id="love-yes-btn">
+              <span>YES, with all my heart!</span>
+              <span>💖💍</span>
+            </button>
+            <div style="position: relative; display: inline-block;">
+              <div class="taunt-bubble" id="no-taunt-bubble">Hey! You can't click this! 😜</div>
+              <button class="no-runaway-btn" id="love-no-btn">
+                <span>NO 😜</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-feedback-box" id="feedback-4">
+          <span class="unlocked-tag">🎉 Confirmed by the Queen of My Heart! 🎉</span>
+          <h3 class="unlocked-wish-title">I KNEW IT! You love me forever! 🥰💍</h3>
+          <p class="unlocked-wish-body">
+            "You have no idea how much my heart smiles knowing you love me! You are my forever home, my safest shelter, and my greatest blessing.<br><br>
+            You are officially stuck with me for 100 lifetimes, and I promise to love and cherish you every single second. Happy Birthday, my love!"
+          </p>
+          <button class="primary-btn page-direct-btn" data-page="5">
+            <span>Turn to Next Page</span>
+            <span>📖 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 6: QUESTION 5 ==================== -->
+    <div class="book-page" id="page-5" data-title="Chapter 5: Sacred Promise">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 5 • Devotion Quiz</span>
+        <h2 class="question-title">
+          What is my sacred promise to you on this special day? 💍
+        </h2>
+        <p class="section-desc" style="max-width: 580px; margin: 0.25rem auto 1.5rem; font-size: 1.15rem; color: rgba(255, 240, 243, 0.88); font-style: italic;">
+          "From the deepest place in my soul to yours on your birthday..."
+        </p>
+
+        <div class="options-grid" data-question="5" data-correct="D">
+          <button class="option-btn" data-opt="A">
+            <span class="option-letter">A</span>
+            <span>To hold your hand and protect you through every storm</span>
+          </button>
+          <button class="option-btn" data-opt="B">
+            <span class="option-letter">B</span>
+            <span>To make you laugh and smile every single day</span>
+          </button>
+          <button class="option-btn" data-opt="C">
+            <span class="option-letter">C</span>
+            <span>To love and cherish you unconditionally for eternity</span>
+          </button>
+          <button class="option-btn" data-opt="D" data-correct="true">
+            <span class="option-letter">D</span>
+            <span>All of the above, sealed with my heart and soul!</span>
+          </button>
+        </div>
+
+        <div class="quiz-feedback-box" id="feedback-5">
+          <span class="unlocked-tag">🎉 All Questions Answered! Final Wish Unlocked 🎉</span>
+          <h3 class="unlocked-wish-title">My Sacred Birthday Promise 💍</h3>
+          <p class="unlocked-wish-body">
+            "I promise to always listen with an open heart, to celebrate your victories, and to love you even more fiercely every single day. You will always be cherished, protected, and adored. Now, turn the page for your Birthday Cake Celebration!"
+          </p>
+          <button class="primary-btn page-direct-btn" data-page="6" style="background: var(--gold-gradient); color: #20050c; font-weight: 700;">
+            <span>Open Birthday Cake Page</span>
+            <span>🎂 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 7: BIRTHDAY CAKE CEREMONY ==================== -->
+    <div class="book-page" id="page-6" data-title="Chapter 6: Birthday Cake">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 6 • Birthday Ceremony</span>
+        
+        <div style="text-align: center; margin: 0.5rem 0 1rem;">
+          <div class="cake-queen-photo-badge">
+            <img src="assets/images/6.jpeg" alt="Queen Ammu" class="cake-queen-img" />
+            <span>Celebrating My Beautiful Queen, Ammu! 💖</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Blow Out the Candles, My Queen 🎂</h2>
+        <p class="section-desc">
+          Close your eyes, make the sweetest wish in your heart, and blow out the candles together!
+        </p>
+
+        <div class="cake-celebration-wrap" style="border: none; padding: 2rem 0; box-shadow: none; background: transparent;">
+          <div class="cake-container">
+            <div class="candles-row">
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="candle-smoke"></div>
+              </div>
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="candle-smoke"></div>
+              </div>
+              <div class="candle">
+                <div class="flame"></div>
+                <div class="candle-smoke"></div>
+              </div>
+            </div>
+            <div class="cake-tier-top">
+              <div class="frosting-drip"></div>
+            </div>
+            <div class="cake-tier-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <p class="cake-instructions">"Close your eyes, make a silent wish, and blow..."</p>
+
+          <div style="display: flex; gap: 1rem; justify-content: center; align-items: center; margin-top: 1rem;">
+            <button class="primary-btn" id="blow-candles-btn">
+              <span>Blow Out the Candles</span>
+              <span>🎂💨</span>
+            </button>
+            <button class="secondary-btn" id="relight-candles-btn" style="display: none;">
+              <span>Relight Candles & Make Another Wish</span>
+              <span>🕯️✨</span>
+            </button>
+          </div>
+
+          <div class="celebration-banner-popup" id="cake-celebration-banner">
+            <div class="celebration-banner-text">🎉 Happy Birthday, <span class="wife-name-slot">Ammu</span>! 🎉</div>
+            <p style="font-family: var(--font-serif); font-size: 1.35rem; color: #fff0f3; margin-top: 0.5rem;">
+              May all the secret wishes of your heart come true this year and always! 💖
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <button class="primary-btn page-direct-btn" data-page="7">
+            <span>Continue to 12 Reasons I Love You (Reason #1)</span>
+            <span>💖 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 1 OF 12 ==================== -->
+    <div class="book-page" id="page-7" data-title="Reason 1: Your Radiant Laugh">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 1 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot active" title="Reason 1"></span>
+            <span class="mini-dot" title="Reason 2"></span>
+            <span class="mini-dot" title="Reason 3"></span>
+            <span class="mini-dot" title="Reason 4"></span>
+            <span class="mini-dot" title="Reason 5"></span>
+            <span class="mini-dot" title="Reason 6"></span>
+            <span class="mini-dot" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #1</span>
+        <h2 class="section-title">Your Radiant Laugh</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-1" data-reason="1">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">1</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Your Radiant Laugh</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "The sweet melody that instantly melts away any stress and brightens my world. Every time you smile, my entire day becomes so much brighter."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="6">
+            <span>⬅️ Birthday Cake</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="8">
+            <span>Next: Reason #2 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 2 OF 12 ==================== -->
+    <div class="book-page" id="page-8" data-title="Reason 2: Your Kind & Pure Heart">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 2 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot active" title="Reason 2"></span>
+            <span class="mini-dot" title="Reason 3"></span>
+            <span class="mini-dot" title="Reason 4"></span>
+            <span class="mini-dot" title="Reason 5"></span>
+            <span class="mini-dot" title="Reason 6"></span>
+            <span class="mini-dot" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #2</span>
+        <h2 class="section-title">Your Kind & Pure Heart</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-2" data-reason="2">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">2</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Your Kind & Pure Heart</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "The selfless compassion and warmth you show to everyone around you. You see the good in people even when nobody else does."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="7">
+            <span>⬅️ Reason #1</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="9">
+            <span>Next: Reason #3 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 3 OF 12 ==================== -->
+    <div class="book-page" id="page-9" data-title="Reason 3: Our Quiet Moments">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 3 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot active" title="Reason 3"></span>
+            <span class="mini-dot" title="Reason 4"></span>
+            <span class="mini-dot" title="Reason 5"></span>
+            <span class="mini-dot" title="Reason 6"></span>
+            <span class="mini-dot" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #3</span>
+        <h2 class="section-title">Our Quiet Moments</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-3" data-reason="3">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">3</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Our Quiet Moments</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "How we can whisper about everything, or just sit peacefully in silence together, feeling completely whole and understood."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="8">
+            <span>⬅️ Reason #2</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="10">
+            <span>Next: Reason #4 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 4 OF 12 ==================== -->
+    <div class="book-page" id="page-10" data-title="Reason 4: You Feel Like Home">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 4 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot active" title="Reason 4"></span>
+            <span class="mini-dot" title="Reason 5"></span>
+            <span class="mini-dot" title="Reason 6"></span>
+            <span class="mini-dot" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #4</span>
+        <h2 class="section-title">You Feel Like Home</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-4" data-reason="4">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">4</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">You Feel Like Home</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "No matter where we are in the world, holding your hand is my true home. In your arms, I have everything I ever need."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="9">
+            <span>⬅️ Reason #3</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="11">
+            <span>Next: Reason #5 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 5 OF 12 ==================== -->
+    <div class="book-page" id="page-11" data-title="Reason 5: Your Strength & Grace">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 5 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot active" title="Reason 5"></span>
+            <span class="mini-dot" title="Reason 6"></span>
+            <span class="mini-dot" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #5</span>
+        <h2 class="section-title">Your Strength & Grace</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-5" data-reason="5">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">5</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Your Strength & Grace</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "How gracefully you handle life with wisdom, poise, and gentle courage. You inspire me to be a better person every single day."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="10">
+            <span>⬅️ Reason #4</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="12">
+            <span>Next: Reason #6 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 6 OF 12 ==================== -->
+    <div class="book-page" id="page-12" data-title="Reason 6: The Sparkle In Your Eyes">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 6 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot active" title="Reason 6"></span>
+            <span class="mini-dot" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #6</span>
+        <h2 class="section-title">The Sparkle In Your Eyes</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-6" data-reason="6">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">6</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">The Sparkle In Your Eyes</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "That special glimmer whenever you get excited about the little things you love. It melts my heart every single time."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="11">
+            <span>⬅️ Reason #5</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="13">
+            <span>Next: Reason #7 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 7 OF 12 ==================== -->
+    <div class="book-page" id="page-13" data-title="Reason 7: Your Tender Care">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 7 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot unlocked" title="Reason 6"></span>
+            <span class="mini-dot active" title="Reason 7"></span>
+            <span class="mini-dot" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #7</span>
+        <h2 class="section-title">Your Tender Care</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-7" data-reason="7">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">7</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Your Tender Care</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "Every thoughtful meal, caring touch, and sweet gesture you do so lovingly without ever asking for anything in return."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="12">
+            <span>⬅️ Reason #6</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="14">
+            <span>Next: Reason #8 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 8 OF 12 ==================== -->
+    <div class="book-page" id="page-14" data-title="Reason 8: You Believe In Me">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 8 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot unlocked" title="Reason 6"></span>
+            <span class="mini-dot unlocked" title="Reason 7"></span>
+            <span class="mini-dot active" title="Reason 8"></span>
+            <span class="mini-dot" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #8</span>
+        <h2 class="section-title">You Believe In Me</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-8" data-reason="8">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">8</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">You Believe In Me</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "Even when I doubt myself, your faith gives me strength and keeps me going. You are my greatest cheerleader and anchor."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="13">
+            <span>⬅️ Reason #7</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="15">
+            <span>Next: Reason #9 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 9 OF 12 ==================== -->
+    <div class="book-page" id="page-15" data-title="Reason 9: Our Silly Inside Jokes">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 9 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot unlocked" title="Reason 6"></span>
+            <span class="mini-dot unlocked" title="Reason 7"></span>
+            <span class="mini-dot unlocked" title="Reason 8"></span>
+            <span class="mini-dot active" title="Reason 9"></span>
+            <span class="mini-dot" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #9</span>
+        <h2 class="section-title">Our Silly Inside Jokes</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-9" data-reason="9">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">9</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Our Silly Inside Jokes</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "Those playful smiles across the room and secret giggles that only the two of us understand. Nobody gets me like you do."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="14">
+            <span>⬅️ Reason #8</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="16">
+            <span>Next: Reason #10 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 10 OF 12 ==================== -->
+    <div class="book-page" id="page-16" data-title="Reason 10: Your Irresistible Beauty">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 10 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot unlocked" title="Reason 6"></span>
+            <span class="mini-dot unlocked" title="Reason 7"></span>
+            <span class="mini-dot unlocked" title="Reason 8"></span>
+            <span class="mini-dot unlocked" title="Reason 9"></span>
+            <span class="mini-dot active" title="Reason 10"></span>
+            <span class="mini-dot" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #10</span>
+        <h2 class="section-title">Your Irresistible Beauty</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-10" data-reason="10">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">10</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Your Irresistible Beauty</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "Inside and out, you are the most stunning, breathtaking woman I have ever laid eyes on. My eyes will forever search for you in a crowded room."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="15">
+            <span>⬅️ Reason #9</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="17">
+            <span>Next: Reason #11 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 11 OF 12 ==================== -->
+    <div class="book-page" id="page-17" data-title="Reason 11: My Best Friend For Life">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 11 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot unlocked" title="Reason 6"></span>
+            <span class="mini-dot unlocked" title="Reason 7"></span>
+            <span class="mini-dot unlocked" title="Reason 8"></span>
+            <span class="mini-dot unlocked" title="Reason 9"></span>
+            <span class="mini-dot unlocked" title="Reason 10"></span>
+            <span class="mini-dot active" title="Reason 11"></span>
+            <span class="mini-dot" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #11</span>
+        <h2 class="section-title">My Best Friend For Life</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-11" data-reason="11">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">11</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">My Best Friend For Life</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "Walking through life hand in hand with my favorite person every single day. There's no one else I'd rather share my dreams and days with."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="16">
+            <span>⬅️ Reason #10</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="18">
+            <span>Next: Reason #12 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REASON 12 OF 12 ==================== -->
+    <div class="book-page" id="page-18" data-title="Reason 12: Simply Because You Are You">
+      <div class="page-sheet">
+        <div class="reason-breadcrumb">
+          <span class="reason-step-pill">Reason 12 of 12</span>
+          <div class="mini-dots-bar">
+            <span class="mini-dot unlocked" title="Reason 1"></span>
+            <span class="mini-dot unlocked" title="Reason 2"></span>
+            <span class="mini-dot unlocked" title="Reason 3"></span>
+            <span class="mini-dot unlocked" title="Reason 4"></span>
+            <span class="mini-dot unlocked" title="Reason 5"></span>
+            <span class="mini-dot unlocked" title="Reason 6"></span>
+            <span class="mini-dot unlocked" title="Reason 7"></span>
+            <span class="mini-dot unlocked" title="Reason 8"></span>
+            <span class="mini-dot unlocked" title="Reason 9"></span>
+            <span class="mini-dot unlocked" title="Reason 10"></span>
+            <span class="mini-dot unlocked" title="Reason 11"></span>
+            <span class="mini-dot active" title="Reason 12"></span>
+          </div>
+        </div>
+
+        <span class="page-header-badge">Chapter 7 • Gold Foil Reason #12</span>
+        <h2 class="section-title">Simply Because You Are You</h2>
+        <p class="section-desc">
+          Tap the golden card below to unlock my secret confession.
+        </p>
+
+        <div class="reason-card-container">
+          <div class="spotlight-card-box individual-reason-box" id="reason-flip-12" data-reason="12">
+            <div class="spotlight-card-inner">
+              <div class="spotlight-front">
+                <div class="reason-number-badge">12</div>
+                <div class="reason-sparkle-decor">✨ 💖 ✨</div>
+                <h3 class="reason-hint-text" style="font-size: 1.45rem;">Simply Because You Are You</h3>
+                <div class="tap-to-reveal">✨ Tap card to unlock secret confession ✨</div>
+              </div>
+              <div class="spotlight-back">
+                <p class="reason-revealed-text" style="font-size: 1.25rem;">
+                  "I love every single quirk, smile, and heartbeat of the wonderful person you are. You are my today, my tomorrow, and my forever."
+                </p>
+                <div class="reason-icon-bottom" style="font-size: 1.8rem; margin-top: 0.8rem;">💖</div>
+                <div class="tap-to-reveal" style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">✨ Tap to flip back ✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reason-page-actions">
+          <button class="secondary-btn page-direct-btn" data-page="17">
+            <span>⬅️ Reason #11</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="19">
+            <span>Turn to Photo Memories Page 📸 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHAPTER 8: POLAROID PHOTO MEMORIES ==================== -->
+    <div class="book-page" id="page-19" data-title="Chapter 8: Photo Memories">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 8 • Treasured Photo Album</span>
+        <h2 class="section-title">Treasured Memories With You</h2>
+        <p class="section-desc">
+          Browse through our cherished snapshots, or tap "Change Photo" to upload your real photos!
+        </p>
+
+        <!-- Ultra-Premium 3D Polaroid & Memory Pavilion -->
+        <div class="spotlight-deck-wrap">
+          <div class="spotlight-polaroid-flipper" id="polaroid-flipper" title="Click to flip and read love note!">
+            <div class="polaroid-flipper-inner" id="polaroid-flipper-inner">
+              <!-- FRONT FACE: Photo & Handwritten Caption -->
+              <div class="polaroid-face polaroid-front" id="spotlight-polaroid-card">
+                <div class="washi-tape"></div>
+                <div class="polaroid-img-wrap">
+                  <img id="spotlight-polaroid-img" src="assets/images/1.jpeg" alt="Our Memory" class="polaroid-img" />
+                  <span class="photo-badge-tag" id="spotlight-photo-tag">Cinema Date 🍿</span>
+                  <button class="polaroid-uploader-overlay" id="spotlight-change-photo-btn" title="Change to your personal photo">
+                    📷 Change
+                  </button>
+                </div>
+                <div class="polaroid-caption" id="spotlight-polaroid-caption">Movie Magic With My Star</div>
+                <div class="polaroid-date" id="spotlight-polaroid-date">Cinema Seats & Sweet Glances</div>
+                <div class="polaroid-tap-hint">💌 Click card or button below to read secret love note</div>
+              </div>
+
+              <!-- BACK FACE: Parchment Love Note & Wax Seal -->
+              <div class="polaroid-face polaroid-back" id="spotlight-polaroid-back">
+                <div class="washi-tape washi-gold"></div>
+                <div class="polaroid-note-container">
+                  <div class="polaroid-note-header">
+                    <span class="note-seal">💌</span>
+                    <span class="note-to">To My Beloved <span class="wife-name-slot">Ammu</span></span>
+                  </div>
+                  <p class="polaroid-note-text" id="spotlight-polaroid-memo">
+                    "Sitting right next to you in the theatre, sharing popcorn and smiles... I was looking at your beautiful face ten times more than the screen! Every moment with you is my favorite memory."
+                  </p>
+                  <div class="polaroid-note-footer">
+                    <span class="note-sign">Forever Yours ❤️</span>
+                    <span class="note-photo-idx" id="spotlight-note-idx">Memory 1 of 10</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="polaroid-actions-row">
+            <button class="secondary-btn" id="flip-photo-card-btn" title="Flip card to read secret message">
+              <span>💌 Read Love Note</span>
+            </button>
+            <button class="secondary-btn" id="slideshow-toggle-btn" title="Auto-play all 10 memories">
+              <span>▶️ Play Slideshow</span>
+            </button>
+            <button class="secondary-btn" id="view-fullscreen-btn" title="View Fullscreen HD">
+              <span>🔍 Fullscreen HD</span>
+            </button>
+          </div>
+
+          <!-- Next / Prev Controls & Counter -->
+          <div class="spotlight-deck-controls">
+            <button class="deck-nav-btn" id="deck-prev-photo-btn">
+              <span>⬅️</span> Prev
+            </button>
+            <span class="memory-counter-tag" id="memory-counter-badge">Memory 1 of 10</span>
+            <button class="deck-nav-btn" id="deck-next-photo-btn">
+              Next <span>➡️</span>
+            </button>
+          </div>
+
+          <div class="deck-dots" id="deck-photo-dots" style="margin-top: 0.75rem;"></div>
+
+          <!-- Filmstrip Thumbnail Strip -->
+          <div class="filmstrip-scroll-wrap" id="filmstrip-thumbnails" title="Click any photo to view">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <button class="primary-btn page-direct-btn" data-page="20">
+            <span>Turn to Love Calculator</span>
+            <span>♾️ ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHAPTER 9: INFINITE LOVE METER ==================== -->
+    <div class="book-page" id="page-20" data-title="Chapter 9: Love Calculator">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 9 • Love Score Generated From Your Answers</span>
+        <h2 class="section-title" style="font-size: 2.2rem;">Our Official Love Compatibility</h2>
+        <div class="love-meter-display" id="love-meter-value">0%</div>
+
+        <div class="love-meter-battery">
+          <div class="love-meter-fill" id="love-meter-fill-bar" style="width: 0%;"></div>
+        </div>
+
+        <p style="font-family: var(--font-serif); font-size: 1.25rem; color: rgba(255,240,243,0.9); margin-bottom: 1.5rem;">
+          Calculated in real-time from how we answered our memory chapters, <span class="wife-name-slot">Ammu</span>...
+        </p>
+
+        <!-- Dynamic Answer Milestones Breakdown -->
+        <div class="love-milestones-list">
+          <div class="love-milestone-item" id="milestone-item-1">
+            <span>💑 Chapter 1: First Close Meet (Jan 7)</span>
+            <span class="love-milestone-points" id="milestone-pts-1">+20%</span>
+          </div>
+          <div class="love-milestone-item" id="milestone-item-2">
+            <span>🌸 Chapter 2: First Outing Date (May 21)</span>
+            <span class="love-milestone-points" id="milestone-pts-2">+20%</span>
+          </div>
+          <div class="love-milestone-item" id="milestone-item-3">
+            <span>🎬 Chapter 3: Second Movie Date (Jilla)</span>
+            <span class="love-milestone-points" id="milestone-pts-3">+20%</span>
+          </div>
+          <div class="love-milestone-item" id="milestone-item-4">
+            <span>🥺 Chapter 4: "Do You Love Me?" YES!</span>
+            <span class="love-milestone-points" id="milestone-pts-4">+20%</span>
+          </div>
+          <div class="love-milestone-item" id="milestone-item-5">
+            <span>💍 Chapter 5: Sacred Birthday Vows</span>
+            <span class="love-milestone-points" id="milestone-pts-5">+20% (Overclocked ∞%)</span>
+          </div>
+        </div>
+
+        <button class="love-shower-btn" id="love-shower-btn" style="margin-top: 1rem;">
+          <span>Generate Love Surge & Shower Hearts</span>
+          <span>💖✨</span>
+        </button>
+
+        <div style="margin-top: 2.5rem;">
+          <button class="primary-btn page-direct-btn" data-page="21">
+            <span>Turn to Birthday Wishes Vault</span>
+            <span>💌 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHAPTER 10: ALL WISHES ENVELOPES VAULT ==================== -->
+    <div class="book-page" id="page-21" data-title="Chapter 10: Wishes Vault">
+      <div class="page-sheet">
+        <span class="page-header-badge">Chapter 10 • Wax-Sealed Letters</span>
+        <h2 class="section-title">The Birthday Wishes Vault</h2>
+        <p class="section-desc">
+          All your unlocked wishes and letters stored safely in one place. Tap any envelope to unseal and read again, or write a new custom wish!
+        </p>
+
+        <div class="wishes-toolbar" style="margin-top: 1.5rem;">
+          <div class="category-pills">
+            <button class="pill-btn active" data-category="all">All Wishes</button>
+            <button class="pill-btn" data-category="romance">Deep Love</button>
+            <button class="pill-btn" data-category="partnership">Soulmate</button>
+            <button class="pill-btn" data-category="dreams">Future Dreams</button>
+            <button class="pill-btn" data-category="joy">Daily Joy</button>
+            <button class="pill-btn" data-category="vows">Forever Vows</button>
+          </div>
+          <button class="secondary-btn" id="add-wish-btn" style="padding: 0.45rem 1.1rem; font-size: 0.85rem;">
+            <span>+ Write Another Wish</span>
+            <span>✍️</span>
+          </button>
+        </div>
+
+        <!-- Single Spotlight Envelope Deck (Zero Overflow / Fits Screen) -->
+        <div class="spotlight-deck-wrap" style="max-width: 480px; margin: 1.5rem auto;">
+          <div class="envelope-card" id="spotlight-envelope-card" style="width: 100%; min-height: 250px; margin: 0 auto; cursor: pointer;">
+            <div>
+              <div class="envelope-badge">
+                <span class="read-status-dot" id="spotlight-envelope-dot"></span>
+                <span id="spotlight-envelope-badge">Deep Love</span>
+              </div>
+              <h3 class="envelope-card-title" id="spotlight-envelope-title">To the Queen of My Heart</h3>
+              <p class="envelope-card-preview" id="spotlight-envelope-preview">"From the moment you walked into my life, everything changed..."</p>
+            </div>
+            <div class="envelope-card-footer">
+              <div class="envelope-action-text">
+                <span id="spotlight-envelope-action">Tap to Unseal</span>
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="wax-seal">💌</div>
+            </div>
+          </div>
+
+          <div class="spotlight-deck-controls" style="margin-top: 1.25rem;">
+            <button class="deck-nav-btn" id="deck-prev-wish-btn">
+              <span>⬅️</span> Prev Wish
+            </button>
+            <div class="deck-dots" id="deck-wish-dots"></div>
+            <button class="deck-nav-btn" id="deck-next-wish-btn">
+              Next Wish <span>➡️</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <button class="primary-btn page-direct-btn" data-page="22">
+            <span>Turn to Forever Love Letter</span>
+            <span>📜 ➡️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHAPTER 11: FOREVER KEEPSAKE LOVE LETTER ==================== -->
+    <div class="book-page" id="page-22" data-title="Chapter 11: Keepsake Letter">
+      <div class="page-sheet" style="padding: 2.5rem 1.5rem;">
+        <span class="page-header-badge">Chapter 11 • From My Soul To Yours</span>
+        <h2 class="section-title">A Forever Birthday Keepsake</h2>
+        <p class="section-desc" style="margin-bottom: 2rem;">
+          A timeless letter written to be kept forever. You can print or save this as a PDF gift.
+        </p>
+
+        <div class="parchment-letter-wrap">
+          <div class="letter-polaroid-pin">
+            <img src="assets/images/10.jpeg" alt="Us Forever" class="letter-polaroid-img" />
+            <span class="letter-polaroid-tag">Our 1:06 PM Mood ❤️</span>
+          </div>
+
+          <div class="letter-salutation">My Dearest <span class="wife-name-slot">Ammu</span>,</div>
+          
+          <div class="letter-body">
+            <p>
+              As you celebrate another year of your beautiful life, I want to take this quiet moment to remind you of how deeply, truly, and endlessly you are loved.
+            </p>
+            <p>
+              When I look at you, I don't just see my wife; I see my safest shelter, my greatest adventure, and the softest place for my thoughts to land after a long day. You have this miraculous way of making the simplest moments feel like pure magic—a shared cup of morning coffee, your laughter ringing in our hallway, or the quiet reassurance of holding your hand in a crowded room.
+            </p>
+            <p>
+              Thank you for being my patient partner, my trusted confidante, and my favorite smile in this whole wide world. I promise to spend all my tomorrows ensuring you feel adored, celebrated, protected, and cherished.
+            </p>
+            <p>
+              Happy Birthday, my queen. May your year be as extraordinary, bright, and full of grace as you are to me.
+            </p>
+          </div>
+
+          <div class="letter-closing">
+            <div>
+              <div style="font-size: 0.9rem; color: #800e26; letter-spacing: 1px; text-transform: uppercase;">Forever & Always Yours,</div>
+              <div class="letter-signature">Your Loving Husband ❤️</div>
+            </div>
+            <div class="letter-wax-stamp">💌</div>
+          </div>
+        </div>
+
+        <div class="letter-actions" style="margin-top: 2rem;">
+          <button class="secondary-btn" id="print-letter-btn">
+            <span>Print / Save Keepsake Letter as PDF</span>
+            <span>📄</span>
+          </button>
+          <button class="primary-btn page-direct-btn" data-page="0">
+            <span>Back to Cover Page</span>
+            <span>✨</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== PERSISTENT BOTTOM BOOK NAV CONTROLLER ==================== -->
+  <nav class="book-bottom-nav">
+    <button class="book-nav-btn" id="book-prev-btn" title="Previous Page">
+      <span>⬅️</span> Prev
+    </button>
+    
+    <div class="book-page-indicator" id="book-chapters-trigger" title="Click to view all pages">
+      <span class="indicator-page-num" id="current-page-num">Page 1 / 23</span>
+      <span class="indicator-page-title" id="current-page-title">Cover & Welcome</span>
+    </div>
+
+    <button class="book-nav-btn" id="book-next-btn" title="Next Page">
+      Next <span>➡️</span>
+    </button>
+
+    <button class="book-nav-btn" id="book-menu-btn" title="All Chapters Table of Contents" style="padding: 0.5rem 0.8rem;">
+      <span>📑</span>
+    </button>
+  </nav>
+
+  <!-- ==================== INITIAL MUSIC ONBOARDING POPUP ==================== -->
+  <div class="modal-backdrop show" id="music-intro-modal">
+    <div class="modal-window music-intro-window">
+      <button class="modal-close-btn" id="music-intro-close-btn" title="Close">✕</button>
+      
+      <div class="music-intro-icon-halo">
+        <div class="music-intro-icon">🎵</div>
+      </div>
+      
+      <span class="music-intro-badge">✨ A Birthday Storybook For Ammu ✨</span>
+      <h2 class="music-intro-title">Play Music For Best Experience ❤️</h2>
+      
+      <p class="music-intro-desc">
+        We added our special romantic song to make your birthday celebration magical. Turn on music to begin!
+      </p>
+      
+      <div class="music-intro-track-card">
+        <div class="music-intro-disc"></div>
+        <div class="music-intro-track-info">
+          <div class="track-title">Thaarame Thaarame ❤️</div>
+          <div class="track-artist">Ammu & Logesh Birthday Soundtrack</div>
+        </div>
+        <div class="music-intro-bars">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="music-intro-actions">
+        <button class="primary-btn music-intro-play-btn" id="music-intro-play-btn">
+          <span>▶️ Play Song & Enter</span>
+        </button>
+        <button class="secondary-btn music-intro-skip-btn" id="music-intro-skip-btn">
+          <span>Continue in Mute</span>
+        </button>
+      </div>
+      
+      <p class="music-intro-note">🎧 Sound recommended for the sweetest romantic moments!</p>
+    </div>
+  </div>
+
+  <!-- ==================== ALL CHAPTERS MODAL (TABLE OF CONTENTS) ==================== -->
+  <div class="modal-backdrop" id="chapters-modal">
+    <div class="modal-window" style="max-width: 780px;">
+      <button class="modal-close-btn" title="Close">✕</button>
+      <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--gold-light); margin-bottom: 0.5rem; text-align: center;">
+        📖 Table of Contents
+      </h2>
+      <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--accent-cream); text-align: center; margin-bottom: 1.5rem;">
+        Jump directly to any page in your birthday storybook:
+      </p>
+
+      <div class="chapters-grid-modal" id="chapters-modal-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OTHER MODALS ==================== -->
+
+  <!-- 1. Wish Unfold Modal -->
+  <div class="modal-backdrop" id="wish-unfold-modal">
+    <div class="modal-window">
+      <button class="modal-close-btn" title="Close">✕</button>
+      <div class="letter-unfold-modal-content">
+        <span class="letter-unfold-category" id="modal-wish-category">Deep Romance</span>
+        <h2 class="letter-unfold-title" id="modal-wish-title">Wish Title</h2>
+        <div class="letter-unfold-text" id="modal-wish-text"></div>
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+          <div class="wax-seal" style="width: 50px; height: 50px;">💖</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Add Custom Wish Modal -->
+  <div class="modal-backdrop" id="add-wish-modal">
+    <div class="modal-window">
+      <button class="modal-close-btn" title="Close">✕</button>
+      <h2 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--gold-light); margin-bottom: 1.5rem; text-align: center;">
+        Write a Personalized Birthday Wish ✍️
+      </h2>
+      <div class="form-group">
+        <label class="form-label" for="custom-wish-title">Wish Title</label>
+        <input type="text" id="custom-wish-title" class="form-input" placeholder="e.g. To My Sweetest Smile, A Promise For Tomorrow" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custom-wish-category">Category</label>
+        <select id="custom-wish-category" class="form-select">
+          <option value="romance">Deep Love & Romance</option>
+          <option value="partnership">Soulmate & Best Friend</option>
+          <option value="dreams">Future Dreams & Travels</option>
+          <option value="joy">Daily Sunshine & Gratitude</option>
+          <option value="vows">Forever Vows</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custom-wish-content">Your Heartfelt Words</label>
+        <textarea id="custom-wish-content" class="form-textarea" rows="5" placeholder="Write from the heart... What do you love most about her? What are you wishing for her on this special day?"></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+        <button class="primary-btn" id="save-custom-wish-btn" style="width: 100%; justify-content: center;">
+          <span>Seal in Envelope & Save Wish</span>
+          <span>💌</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Edit Name Modal -->
+  <div class="modal-backdrop" id="name-editor-modal">
+    <div class="modal-window" style="max-width: 440px;">
+      <button class="modal-close-btn" title="Close">✕</button>
+      <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--gold-light); margin-bottom: 1.25rem; text-align: center;">
+        Personalize Her Name 👑
+      </h2>
+      <div class="form-group">
+        <label class="form-label" for="name-input-field">Wife's Name / Pet Name</label>
+        <input type="text" id="name-input-field" class="form-input" value="Ammu" placeholder="e.g. Ammu, My Queen, Jaanu" />
+      </div>
+      <button class="primary-btn" id="save-name-btn" style="width: 100%; justify-content: center;">
+        <span>Save Name Everywhere</span>
+        <span>✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. Photo Lightbox Modal (Fullscreen View) -->
+  <div class="modal-backdrop" id="lightbox-modal">
+    <div class="modal-window lightbox-modal-window">
+      <!-- High-Visibility Floating Close Button -->
+      <button class="modal-close-btn lightbox-close-btn" id="lightbox-close-icon-btn" title="Close Fullscreen (Esc)">✕</button>
+      
+      <div class="lightbox-img-frame">
+        <img id="lightbox-img" src="" alt="Memory" class="lightbox-img-element" />
+      </div>
+      
+      <p id="lightbox-caption" class="lightbox-caption-text"></p>
+      <p id="lightbox-memo" class="lightbox-memo-text"></p>
+      
+      <!-- Fullscreen Bottom Navigation with Dedicated Close Button -->
+      <div class="lightbox-controls-row">
+        <button class="deck-nav-btn" id="lightbox-prev-btn">
+          <span>⬅️</span> Prev
+        </button>
+        <button class="primary-btn lightbox-action-close-btn" id="lightbox-bottom-close-btn">
+          <span>✕ Close Fullscreen</span>
+        </button>
+        <button class="deck-nav-btn" id="lightbox-next-btn">
+          Next <span>➡️</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts with Cache Busting -->
+  <script src="js/particles.js?v=4"></script>
+  <script src="js/audio.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
